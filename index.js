@@ -19,7 +19,9 @@ app.get('/', (req, res) => {
 
 // Plug in the modular route
 const eventsAirRoutes = require('./routes/eventsair-routes');
+const syncRoutes = require('./routes/sync-routes');
 app.use('/api', eventsAirRoutes);  // routes are now under /api/...
+app.use('/api', syncRoutes);
 
 const PORT = process.env.PORT || 3300;
 app.listen(PORT, () => {
