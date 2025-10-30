@@ -1,25 +1,23 @@
 const express = require('express');
+const connectDB = require('./config/db');
+
 require('dotenv').config();
 
 const app = express();
+
+// Connect Database
+connectDB();
+
 app.use(express.json());
 
 // Base routes
 app.get('/', (req, res) => {
-  res.send(`
-    <h1>Welcome to EventsAir API</h1>
-    <p>Use the following endpoints:</p>
-    <ul>
-      <li><a href="/api/token">Get Access Token</a></li>
-      <li><a href="/api/events">Fetch Events</a></li>
-      <li><a href="/api/events/:id/contacts">Fetch Contacts</a></li>
-    </ul>
-  `);
+  res.send('<h1>Welcome to the News API</h1>');
 });
 
-// Plug in the modular route
-const eventsAirRoutes = require('./routes/eventsair-routes');
-app.use('/api', eventsAirRoutes);  // routes are now under /api/...
+// Define Routes
+app.use('/api/auth', require('./routes/auth'));
+app.use('/api/news', require('./routes/news'));
 
 const PORT = process.env.PORT || 3300;
 app.listen(PORT, () => {
